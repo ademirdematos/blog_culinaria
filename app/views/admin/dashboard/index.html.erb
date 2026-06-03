@@ -1,0 +1,31 @@
+<% content_for :title, "Painel administrativo | Cozinha Clara" %>
+
+<section class="page-heading">
+  <p class="eyebrow">Administracao</p>
+  <h1>Painel</h1>
+</section>
+
+<section class="admin-shell">
+  <div class="admin-actions">
+    <%= link_to "Nova receita", new_admin_recipe_path, class: "primary-link" %>
+    <%= link_to "Receitas", admin_recipes_path, class: "text-link" %>
+    <%= link_to "Comentarios", admin_customer_feedbacks_path, class: "text-link" %>
+    <%= link_to "Lives", admin_live_broadcasts_path, class: "text-link" %>
+    <%= button_to "Sair", admin_session_path, method: :delete, class: "link-button" %>
+  </div>
+
+  <div class="admin-stats">
+    <div>
+      <span>Receitas</span>
+      <strong><%= @recipes_count %></strong>
+    </div>
+    <div>
+      <span>Comentarios pendentes</span>
+      <strong><%= @pending_feedbacks_count %></strong>
+    </div>
+    <div>
+      <span>Lives agendadas</span>
+      <strong><%= @scheduled_lives_count %></strong>
+    </div>
+  </div>
+</section>

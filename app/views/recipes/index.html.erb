@@ -1,0 +1,72 @@
+<% content_for :title, "Receitas | Cozinha Clara" %>
+<% content_for :meta_description, "Busque receitas por texto, categoria, ingrediente, tempo, dificuldade e tipo de refeicao." %>
+
+<section class="page-heading">
+  <p class="eyebrow">Catalogo</p>
+  <h1>Receitas</h1>
+</section>
+
+<section class="browse-layout">
+  <aside class="filter-panel" aria-label="Filtros de receitas">
+    <%= form_with url: recipes_path, method: :get, local: true, class: "filter-form" do |form| %>
+      <div class="field">
+        <%= form.label :q, "Busca" %>
+        <%= form.search_field :q, value: params[:q], placeholder: "Titulo, ingrediente ou tag" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :category, "Categoria" %>
+        <%= form.select :category, options_for_select([ [ "Todas", "" ] ] + @categories.map { |category| [ category, category ] }, params[:category]) %>
+      </div>
+
+      <div class="field">
+        <%= form.label :ingredient, "Ingrediente" %>
+        <%= form.select :ingredient, options_for_select([ [ "Qualquer", "" ] ] + @ingredients.map { |ingredient| [ ingredient, ingredient ] }, params[:ingredient]) %>
+      </div>
+
+      <div class="field">
+        <%= form.label :max_time, "Tempo maximo" %>
+        <%= form.select :max_time, options_for_select([ [ "Qualquer", "" ], [ "Ate 30 min", 30 ], [ "Ate 45 min", 45 ], [ "Ate 60 min", 60 ] ], params[:max_time]) %>
+      </div>
+
+      <div class="field">
+        <%= form.label :difficulty, "Dificuldade" %>
+        <%= form.select :difficulty, options_for_select([ [ "Todas", "" ] ] + @difficulties.map { |difficulty| [ difficulty, difficulty ] }, params[:difficulty]) %>
+      </div>
+
+      <div class="field">
+        <%= form.label :meal_type, "Tipo de refeicao" %>
+        <%= form.select :meal_type, options_for_select([ [ "Todos", "" ] ] + @meal_types.map { |meal_type| [ meal_type, meal_type ] }, params[:meal_type]) %>
+      </div>
+
+      <div class="filter-actions">
+        <%= form.submit "Filtrar", class: "primary-link" %>
+        <%= link_to "Limpar", recipes_path, class: "text-link" %>
+      </div>
+    <% end %>
+
+    <div class="tag-list" aria-label="Tags">
+      <% @tags.each do |tag| %>
+        <%= link_to tag, tag_path(tag), class: "tag-link" %>
+      <% end %>
+    </div>
+  </aside>
+
+  <div class="results-panel">
+    <div class="results-summary">
+      <strong><%= pluralize(@recipes.size, "receita", "receitas") %></strong>
+      <span>encontradas</span>
+    </div>
+
+    <% if @recipes.any? %>
+      <div class="recipe-grid">
+        <%= render partial: "recipes/card", collection: @recipes, as: :recipe %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <h2>Nenhuma receita encontrada</h2>
+        <p>Ajuste a busca ou remova algum filtro para ver mais opcoes.</p>
+      </div>
+    <% end %>
+  </div>
+</section>

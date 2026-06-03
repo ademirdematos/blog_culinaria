@@ -1,0 +1,7 @@
+<div class="share-actions" data-controller="share" data-share-url-value="<%= recipe_url(recipe) %>">
+  <button type="button" class="icon-button" data-action="share#copy" title="Copiar link" aria-label="Copiar link">
+    <span aria-hidden="true">#</span>
+  </button>
+  <%= mail_to "", "@", subject: recipe.title, body: recipe_url(recipe), class: "icon-button", title: "Enviar por email", aria: { label: "Enviar por email" } %>
+  <%= link_to "W", "https://wa.me/?text=#{CGI.escape("#{recipe.title} #{recipe_url(recipe)}")}", class: "icon-button", title: "Compartilhar no WhatsApp", aria: { label: "Compartilhar no WhatsApp" } %>
+</div>

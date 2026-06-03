@@ -1,0 +1,22 @@
+<% content_for :title, "Dicas gastronomicas | Cozinha Clara" %>
+<% content_for :meta_description, "Dicas de organizacao, tecnica e ingredientes para cozinhar melhor." %>
+
+<section class="page-heading">
+  <p class="eyebrow">Dicas gastronomicas</p>
+  <h1>Notas praticas para a cozinha</h1>
+</section>
+
+<section class="section-shell">
+  <div class="tip-grid spacious">
+    <% @tips.each do |tip| %>
+      <article class="tip-card wide">
+        <p class="eyebrow"><%= tip.category %></p>
+        <h2><%= tip.title %></h2>
+        <p><%= tip.summary %></p>
+        <div class="tip-body">
+          <%= simple_format(tip.body) %>
+        </div>
+      </article>
+    <% end %>
+  </div>
+</section>

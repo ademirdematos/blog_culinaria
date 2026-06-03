@@ -1,0 +1,29 @@
+<% content_for :title, "Comentarios admin | Cozinha Clara" %>
+
+<section class="page-heading">
+  <p class="eyebrow">Administracao</p>
+  <h1>Comentarios</h1>
+</section>
+
+<section class="admin-shell">
+  <div class="admin-actions">
+    <%= link_to "Painel", admin_root_path, class: "text-link" %>
+  </div>
+
+  <div class="admin-table">
+    <% @feedbacks.each do |feedback| %>
+      <article class="admin-row">
+        <div>
+          <strong><%= feedback.customer_name %></strong>
+          <span><%= feedback.recipe.title %> · <%= feedback.status %></span>
+          <p><%= feedback.body %></p>
+        </div>
+        <div class="admin-row-actions">
+          <%= button_to "Aprovar", approve_admin_customer_feedback_path(feedback), method: :patch, class: "link-button" unless feedback.approved? %>
+          <%= button_to "Rejeitar", reject_admin_customer_feedback_path(feedback), method: :patch, class: "link-button" unless feedback.rejected? %>
+          <%= button_to "Remover", admin_customer_feedback_path(feedback), method: :delete, class: "link-button", form: { data: { turbo_confirm: "Remover comentario?" } } %>
+        </div>
+      </article>
+    <% end %>
+  </div>
+</section>

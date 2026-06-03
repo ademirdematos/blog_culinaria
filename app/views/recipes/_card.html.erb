@@ -1,0 +1,19 @@
+<article class="recipe-card">
+  <%= link_to recipe_path(recipe), class: "recipe-card-image", aria: { label: recipe.title } do %>
+    <%= image_tag recipe.cover_image_url, alt: recipe.title, loading: "lazy" %>
+  <% end %>
+
+  <div class="recipe-card-body">
+    <div class="meta-row">
+      <span><%= recipe.category %></span>
+      <span><%= recipe.time_label %></span>
+    </div>
+    <h3><%= link_to recipe.title, recipe_path(recipe) %></h3>
+    <p><%= recipe.description %></p>
+    <div class="tag-row">
+      <% recipe.tags.take(3).each do |tag| %>
+        <%= link_to tag, tag_path(tag), class: "tag-link" %>
+      <% end %>
+    </div>
+  </div>
+</article>

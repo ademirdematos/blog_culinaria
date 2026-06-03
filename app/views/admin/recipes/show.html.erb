@@ -1,0 +1,23 @@
+<% content_for :title, "#{@recipe.title} admin | Cozinha Clara" %>
+
+<section class="page-heading">
+  <p class="eyebrow">Receita</p>
+  <h1><%= @recipe.title %></h1>
+</section>
+
+<section class="admin-shell">
+  <div class="admin-actions">
+    <%= link_to "Editar", edit_admin_recipe_path(@recipe), class: "primary-link" %>
+    <%= link_to "Voltar", admin_recipes_path, class: "text-link" %>
+    <% if @recipe.published? %>
+      <%= link_to "Ver publica", recipe_path(@recipe), class: "text-link" %>
+    <% end %>
+  </div>
+
+  <div class="admin-detail">
+    <p><strong>Status:</strong> <%= @recipe.status %></p>
+    <p><strong>Destaque:</strong> <%= @recipe.featured? ? "sim" : "nao" %></p>
+    <p><strong>Categoria:</strong> <%= @recipe.category %></p>
+    <p><strong>Descricao:</strong> <%= @recipe.description %></p>
+  </div>
+</section>

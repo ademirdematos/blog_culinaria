@@ -1,0 +1,132 @@
+<% content_for :title, "#{@recipe.title} | Cozinha Clara" %>
+<% content_for :meta_description, @recipe.description %>
+<% content_for :meta_image, @recipe.cover_image_url %>
+
+<article class="recipe-detail">
+  <header class="recipe-hero">
+    <div class="recipe-hero-copy">
+      <p class="eyebrow"><%= @recipe.category %></p>
+      <h1><%= @recipe.title %></h1>
+      <p><%= @recipe.description %></p>
+
+      <div class="stat-grid">
+        <div>
+          <span>Preparo</span>
+          <strong><%= @recipe.time_label %></strong>
+        </div>
+        <div>
+          <span>Rendimento</span>
+          <strong><%= @recipe.servings %></strong>
+        </div>
+        <div>
+          <span>Dificuldade</span>
+          <strong><%= @recipe.difficulty %></strong>
+        </div>
+      </div>
+    </div>
+
+    <%= image_tag @recipe.cover_image_url, alt: @recipe.title, class: "recipe-hero-image" %>
+  </header>
+
+  <div class="recipe-body">
+    <aside class="ingredients-panel">
+      <h2>Ingredientes</h2>
+      <ul>
+        <% @recipe.ingredients.each do |ingredient| %>
+          <li><%= ingredient %></li>
+        <% end %>
+      </ul>
+
+      <div class="tag-row">
+        <% @recipe.tags.each do |tag| %>
+          <%= link_to tag, tag_path(tag), class: "tag-link" %>
+        <% end %>
+      </div>
+    </aside>
+
+    <section class="steps-panel">
+      <div class="section-heading compact">
+        <div>
+          <p class="eyebrow">Modo de preparo</p>
+          <h2>Passo a passo</h2>
+        </div>
+        <%= render "recipes/share", recipe: @recipe %>
+      </div>
+
+      <ol class="step-list">
+        <% @recipe.steps.each do |step| %>
+          <li><%= step %></li>
+        <% end %>
+      </ol>
+
+      <% if @recipe.tips.present? %>
+        <div class="cook-note">
+          <h3>Dica da cozinha</h3>
+          <% @recipe.tips.each do |tip| %>
+            <p><%= tip %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <section class="feedback-panel">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Feedback</p>
+            <h2>Comentarios dos clientes</h2>
+          </div>
+        </div>
+
+        <% if @approved_feedbacks.any? %>
+          <div class="feedback-list">
+            <% @approved_feedbacks.each do |feedback| %>
+              <article class="feedback-item">
+                <strong><%= feedback.customer_name %></strong>
+                <p><%= feedback.body %></p>
+              </article>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="muted-copy">Ainda nao ha comentarios aprovados para esta receita.</p>
+        <% end %>
+
+        <%= form_with model: [ @recipe, @customer_feedback ], local: true, class: "admin-form public-feedback-form" do |form| %>
+          <% if @customer_feedback.errors.any? %>
+            <div class="form-errors">
+              <strong>Revise seu comentario</strong>
+              <ul>
+                <% @customer_feedback.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <div class="field">
+            <%= form.label :customer_name, "Nome" %>
+            <%= form.text_field :customer_name, required: true %>
+          </div>
+          <div class="field">
+            <%= form.label :body, "Comentario" %>
+            <%= form.text_area :body, rows: 4, required: true %>
+          </div>
+          <%= form.submit "Enviar comentario", class: "primary-link" %>
+        <% end %>
+      </section>
+    </section>
+  </div>
+
+  <% if @related_recipes.any? %>
+    <section class="section-shell related-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Continue cozinhando</p>
+          <h2>Receitas relacionadas</h2>
+        </div>
+      </div>
+
+      <div class="recipe-grid">
+        <%= render partial: "recipes/card", collection: @related_recipes, as: :recipe %>
+      </div>
+    </section>
+  <% end %>
+</article>

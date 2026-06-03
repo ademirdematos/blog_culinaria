@@ -1,0 +1,29 @@
+<% content_for :title, "Receitas admin | Cozinha Clara" %>
+
+<section class="page-heading">
+  <p class="eyebrow">Administracao</p>
+  <h1>Receitas</h1>
+</section>
+
+<section class="admin-shell">
+  <div class="admin-actions">
+    <%= link_to "Nova receita", new_admin_recipe_path, class: "primary-link" %>
+    <%= link_to "Painel", admin_root_path, class: "text-link" %>
+  </div>
+
+  <div class="admin-table">
+    <% @recipes.each do |recipe| %>
+      <article class="admin-row">
+        <div>
+          <strong><%= recipe.title %></strong>
+          <span><%= recipe.status %> · <%= recipe.category %> · <%= recipe.featured? ? "destaque" : "sem destaque" %></span>
+        </div>
+        <div class="admin-row-actions">
+          <%= link_to "Ver", admin_recipe_path(recipe), class: "text-link" %>
+          <%= link_to "Editar", edit_admin_recipe_path(recipe), class: "text-link" %>
+          <%= button_to "Excluir", admin_recipe_path(recipe), method: :delete, class: "link-button", form: { data: { turbo_confirm: "Excluir esta receita?" } } %>
+        </div>
+      </article>
+    <% end %>
+  </div>
+</section>

@@ -1,0 +1,8 @@
+<% content_for :title, "Editar #{@recipe.title} | Cozinha Clara" %>
+
+<section class="page-heading">
+  <p class="eyebrow">Administracao</p>
+  <h1>Editar receita</h1>
+</section>
+
+<%= render "form", recipe: @recipe %>

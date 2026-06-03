@@ -1,0 +1,105 @@
+<section class="admin-shell">
+  <% if recipe.errors.any? %>
+    <div class="form-errors">
+      <strong><%= pluralize(recipe.errors.count, "erro", "erros") %> impediram o salvamento</strong>
+      <ul>
+        <% recipe.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: [ :admin, recipe ], local: true, class: "admin-form" do |form| %>
+    <div class="field-grid">
+      <div class="field">
+        <%= form.label :title, "Titulo" %>
+        <%= form.text_field :title, required: true %>
+      </div>
+      <div class="field">
+        <%= form.label :slug, "Slug" %>
+        <%= form.text_field :slug %>
+      </div>
+    </div>
+
+    <div class="field">
+      <%= form.label :description, "Descricao" %>
+      <%= form.text_area :description, rows: 3, required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :cover_image_url, "Imagem" %>
+      <%= form.url_field :cover_image_url %>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <%= form.label :category, "Categoria" %>
+        <%= form.text_field :category, required: true %>
+      </div>
+      <div class="field">
+        <%= form.label :meal_type, "Tipo de refeicao" %>
+        <%= form.text_field :meal_type, required: true %>
+      </div>
+      <div class="field">
+        <%= form.label :difficulty, "Dificuldade" %>
+        <%= form.text_field :difficulty, required: true %>
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <%= form.label :prep_time_minutes, "Preparo em minutos" %>
+        <%= form.number_field :prep_time_minutes, min: 0 %>
+      </div>
+      <div class="field">
+        <%= form.label :cook_time_minutes, "Cozimento em minutos" %>
+        <%= form.number_field :cook_time_minutes, min: 0 %>
+      </div>
+      <div class="field">
+        <%= form.label :servings, "Rendimento" %>
+        <%= form.text_field :servings, required: true %>
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <%= form.label :published_on, "Data de publicacao" %>
+        <%= form.date_field :published_on %>
+      </div>
+      <div class="field">
+        <%= form.label :status, "Status" %>
+        <%= form.select :status, Recipe.statuses.keys.map { |status| [ status, status ] } %>
+      </div>
+      <label class="check-field">
+        <%= form.check_box :featured %>
+        <span>Receita preferida</span>
+      </label>
+    </div>
+
+    <div class="field">
+      <%= form.label :ingredients_text, "Ingredientes, um por linha" %>
+      <%= form.text_area :ingredients_text, rows: 7 %>
+    </div>
+
+    <div class="field">
+      <%= form.label :steps_text, "Modo de preparo, um passo por linha" %>
+      <%= form.text_area :steps_text, rows: 7 %>
+    </div>
+
+    <div class="field">
+      <%= form.label :tags_text, "Tags separadas por virgula" %>
+      <%= form.text_field :tags_text %>
+    </div>
+
+    <div class="field">
+      <%= form.label :tips_text, "Dicas, uma por linha" %>
+      <%= form.text_area :tips_text, rows: 4 %>
+    </div>
+
+    <div class="filter-actions">
+      <%= form.submit "Salvar", class: "primary-link" %>
+      <%= link_to "Cancelar", admin_recipes_path, class: "text-link" %>
+    </div>
+  <% end %>
+</section>

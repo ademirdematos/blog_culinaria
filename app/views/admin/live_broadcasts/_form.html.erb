@@ -1,0 +1,49 @@
+<section class="admin-shell">
+  <% if live_broadcast.errors.any? %>
+    <div class="form-errors">
+      <strong><%= pluralize(live_broadcast.errors.count, "erro", "erros") %> impediram o salvamento</strong>
+      <ul>
+        <% live_broadcast.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: [ :admin, live_broadcast ], local: true, class: "admin-form" do |form| %>
+    <div class="field">
+      <%= form.label :title, "Titulo" %>
+      <%= form.text_field :title, required: true %>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <%= form.label :recipe_id, "Receita vinculada" %>
+        <%= form.collection_select :recipe_id, Recipe.published.recent_first, :id, :title, include_blank: "Sem receita" %>
+      </div>
+      <div class="field">
+        <%= form.label :scheduled_at, "Data e hora" %>
+        <%= form.datetime_field :scheduled_at %>
+      </div>
+      <div class="field">
+        <%= form.label :status, "Status" %>
+        <%= form.select :status, LiveBroadcast.statuses.keys.map { |status| [ status, status ] } %>
+      </div>
+    </div>
+
+    <div class="field">
+      <%= form.label :youtube_url, "URL do YouTube" %>
+      <%= form.url_field :youtube_url, required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :social_caption, "Chamada para Facebook e Instagram" %>
+      <%= form.text_area :social_caption, rows: 4 %>
+    </div>
+
+    <div class="filter-actions">
+      <%= form.submit "Salvar", class: "primary-link" %>
+      <%= link_to "Cancelar", admin_live_broadcasts_path, class: "text-link" %>
+    </div>
+  <% end %>
+</section>

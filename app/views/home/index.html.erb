@@ -1,0 +1,75 @@
+<% content_for :title, "Cozinha Clara" %>
+<% content_for :meta_description, "Receitas recentes, categorias e dicas gastronomicas para cozinhar com mais clareza." %>
+<% content_for :meta_image, @featured_recipe.cover_image_url %>
+
+<section class="home-hero" style="--hero-image: url('<%= @featured_recipe.cover_image_url %>')">
+  <div class="hero-content">
+    <p class="eyebrow">Receita em destaque</p>
+    <h1>Cozinha Clara</h1>
+    <h2><%= @featured_recipe.title %></h2>
+    <p><%= @featured_recipe.description %></p>
+    <%= link_to "Ver receita", recipe_path(@featured_recipe), class: "primary-link" %>
+  </div>
+</section>
+
+<% if @upcoming_live.present? %>
+  <section class="live-band">
+    <div class="section-shell">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Ao vivo</p>
+          <h2><%= @upcoming_live.title %></h2>
+        </div>
+        <%= link_to "Assistir no YouTube", @upcoming_live.youtube_url, class: "primary-link" %>
+      </div>
+      <% if @upcoming_live.recipe.present? %>
+        <p>Receita vinculada: <%= link_to @upcoming_live.recipe.title, recipe_path(@upcoming_live.recipe), class: "text-link" %></p>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+
+<section class="section-shell">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Recentes</p>
+      <h2>Receitas para hoje</h2>
+    </div>
+    <%= link_to "Todas as receitas", recipes_path, class: "text-link" %>
+  </div>
+
+  <div class="recipe-grid">
+    <%= render partial: "recipes/card", collection: @recent_recipes, as: :recipe %>
+  </div>
+</section>
+
+<section class="category-band">
+  <div class="section-shell">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Categorias</p>
+        <h2>Navegue por vontade</h2>
+      </div>
+    </div>
+
+    <div class="category-list">
+      <% @categories.each do |category| %>
+        <%= link_to category, category_path(category), class: "category-pill" %>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<section class="section-shell">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Dicas</p>
+      <h2>Notas de cozinha</h2>
+    </div>
+    <%= link_to "Ver dicas", tips_path, class: "text-link" %>
+  </div>
+
+  <div class="tip-grid">
+    <%= render partial: "tips/tip", collection: @tips, as: :tip %>
+  </div>
+</section>

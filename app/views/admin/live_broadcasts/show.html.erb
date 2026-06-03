@@ -1,0 +1,24 @@
+<% content_for :title, "#{@live_broadcast.title} | Cozinha Clara" %>
+
+<section class="page-heading">
+  <p class="eyebrow">Live</p>
+  <h1><%= @live_broadcast.title %></h1>
+</section>
+
+<section class="admin-shell">
+  <div class="admin-actions">
+    <%= link_to "Editar", edit_admin_live_broadcast_path(@live_broadcast), class: "primary-link" %>
+    <%= button_to "Divulgar Facebook/Instagram", distribute_admin_live_broadcast_path(@live_broadcast), method: :post, class: "link-button" %>
+    <%= link_to "Voltar", admin_live_broadcasts_path, class: "text-link" %>
+  </div>
+
+  <div class="admin-detail">
+    <p><strong>Status:</strong> <%= @live_broadcast.status %></p>
+    <p><strong>YouTube:</strong> <%= link_to @live_broadcast.youtube_url, @live_broadcast.youtube_url, class: "text-link" %></p>
+    <p><strong>Facebook:</strong> <%= @live_broadcast.facebook_distribution_status %></p>
+    <p><strong>Instagram:</strong> <%= @live_broadcast.instagram_distribution_status %></p>
+    <% if @live_broadcast.distribution_message.present? %>
+      <p><strong>Integracao:</strong> <%= @live_broadcast.distribution_message %></p>
+    <% end %>
+  </div>
+</section>

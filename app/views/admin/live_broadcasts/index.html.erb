@@ -1,0 +1,29 @@
+<% content_for :title, "Lives admin | Cozinha Clara" %>
+
+<section class="page-heading">
+  <p class="eyebrow">Administracao</p>
+  <h1>Transmissões</h1>
+</section>
+
+<section class="admin-shell">
+  <div class="admin-actions">
+    <%= link_to "Nova live", new_admin_live_broadcast_path, class: "primary-link" %>
+    <%= link_to "Painel", admin_root_path, class: "text-link" %>
+  </div>
+
+  <div class="admin-table">
+    <% @live_broadcasts.each do |live| %>
+      <article class="admin-row">
+        <div>
+          <strong><%= live.title %></strong>
+          <span><%= live.status %> · <%= live.scheduled_at&.to_fs(:short) || "sem data" %></span>
+        </div>
+        <div class="admin-row-actions">
+          <%= link_to "Ver", admin_live_broadcast_path(live), class: "text-link" %>
+          <%= link_to "Editar", edit_admin_live_broadcast_path(live), class: "text-link" %>
+          <%= button_to "Excluir", admin_live_broadcast_path(live), method: :delete, class: "link-button", form: { data: { turbo_confirm: "Excluir live?" } } %>
+        </div>
+      </article>
+    <% end %>
+  </div>
+</section>

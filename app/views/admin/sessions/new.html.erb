@@ -1,0 +1,24 @@
+<% content_for :title, "Admin | Cozinha Clara" %>
+
+<section class="page-heading">
+  <p class="eyebrow">Administracao</p>
+  <h1>Entrar</h1>
+</section>
+
+<section class="admin-shell narrow">
+  <%= form_with url: admin_session_path, local: true, class: "admin-form" do |form| %>
+    <div class="field">
+      <%= form.label :email, "E-mail" %>
+      <%= form.email_field :email, required: true, autocomplete: "email" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :password, "Senha" %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password" %>
+    </div>
+
+    <div class="filter-actions">
+      <%= form.submit "Entrar", class: "primary-link" %>
+    </div>
+  <% end %>
+</section>
